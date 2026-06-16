@@ -1,6 +1,6 @@
 ---
 name: parallel-cpu-fanout
-description: Use when a task is CPU-bound and embarrassingly parallel — batch processing, simulations, parameter sweeps, backtests, large aggregations, ETL — and you want to use many cores without freezing the machine, or work runs slow because it is single-threaded.
+description: Use when a task is CPU-bound and embarrassingly parallel — batch processing, image/media encoding, simulations, parameter sweeps, large aggregations, ETL — and you want to use many cores without freezing the machine, or work runs slow because it is single-threaded.
 ---
 
 # Parallel CPU Fan-out

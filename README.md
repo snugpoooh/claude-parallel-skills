@@ -7,7 +7,7 @@ Two general-purpose [Claude Code](https://claude.com/claude-code) skills for par
 ## Skills
 
 ### `parallel-cpu-fanout`
-Run CPU-bound, embarrassingly parallel work (batch processing, simulations, parameter sweeps, backtests, ETL) across many cores **without freezing the machine**. Fans work out to separate processes (threads don't help under the GIL), reserves cores for the user, and supports resume + heartbeat. Ships a zero-dependency, cross-platform helper `cpu_budget.py` that detects the machine's cores and asks how many to reserve — no hardcoded core count.
+Run CPU-bound, embarrassingly parallel work (batch processing, image/media encoding, simulations, data transforms / ETL, parameter sweeps) across many cores **without freezing the machine**. Fans work out to separate processes (threads don't help under the GIL), reserves cores for the user, and supports resume + heartbeat. Ships a zero-dependency, cross-platform helper `cpu_budget.py` that detects the machine's cores and asks how many to reserve — no hardcoded core count.
 
 ### `parallel-subagent-dispatch`
 Run independent subagent tasks **concurrently and visibly** instead of one at a time. Covers parallel-by-default dispatch, background execution for live progress, and when to parallelize across CPU cores vs across agents.
@@ -53,7 +53,7 @@ MIT — see [LICENSE](LICENSE).
 ### 스킬
 
 #### `parallel-cpu-fanout`
-CPU 집약적이고 서로 독립적인 작업(배치 처리, 시뮬레이션, 파라미터 sweep(범위 탐색), 백테스트, ETL)을 **머신을 얼리지 않으면서** 여러 코어에 분배합니다. 작업을 프로세스 단위로 팬아웃(fan-out, 부채살 분산)하고(파이썬 등 GIL(전역 인터프리터 락) 언어에선 스레드가 CPU 연산을 가속하지 못함), 일정 코어를 사용자 몫으로 남기며, 재개(resume)와 heartbeat(생존 신호)를 지원합니다. 의존성 없는 크로스플랫폼 헬퍼 `cpu_budget.py`가 그 PC의 코어 수를 감지하고 몇 개를 남길지 물어봅니다 — 하드코딩된 코어 수 없음.
+CPU 집약적이고 서로 독립적인 작업(배치 처리, 이미지·미디어 인코딩, 시뮬레이션, 데이터 변환(ETL), 파라미터 sweep(범위 탐색))을 **머신을 얼리지 않으면서** 여러 코어에 분배합니다. 작업을 프로세스 단위로 팬아웃(fan-out, 부채살 분산)하고(파이썬 등 GIL(전역 인터프리터 락) 언어에선 스레드가 CPU 연산을 가속하지 못함), 일정 코어를 사용자 몫으로 남기며, 재개(resume)와 heartbeat(생존 신호)를 지원합니다. 의존성 없는 크로스플랫폼 헬퍼 `cpu_budget.py`가 그 PC의 코어 수를 감지하고 몇 개를 남길지 물어봅니다 — 하드코딩된 코어 수 없음.
 
 #### `parallel-subagent-dispatch`
 서로 독립적인 서브에이전트 작업을 하나씩 순차로가 아니라 **동시에, 진행이 보이게** 실행합니다. 기본 병렬 디스패치, 진행 가시화를 위한 백그라운드 실행, 그리고 CPU 코어 병렬과 에이전트 병렬 중 무엇을 쓸지 판단하는 법을 다룹니다.
